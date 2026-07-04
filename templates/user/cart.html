@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f3f3f3;
+            margin:0;
+            padding:20px;
+        }
+
+        .cart-box{
+            max-width:1000px;
+            margin:auto;
+            background:white;
+            padding:25px;
+            border-radius:12px;
+            box-shadow:0 2px 12px rgba(0,0,0,0.1);
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:15px;
+        }
+
+        th, td{
+            padding:12px;
+            border-bottom:1px solid #ddd;
+            text-align:center;
+        }
+
+        img{
+            width:80px;
+            height:80px;
+            object-fit:contain;
+        }
+
+        .qty-form,
+        .remove-form{
+            display:inline;
+        }
+
+        .qty-btn,
+        .remove-btn,
+        .shop-btn{
+            padding:7px 12px;
+            border-radius:6px;
+            border:none;
+            cursor:pointer;
+        }
+
+        .qty-btn{
+            background:#ffd814;
+            color:black;
+        }
+
+        .remove-btn{
+            background:#dc3545;
+            color:white;
+        }
+
+        .shop-btn{
+            background:#232f3e;
+            color:white;
+            margin-top:15px;
+            text-decoration:none;
+            display:inline-block;
+        }
+
+        .buy-btn{
+            background:#28a745;
+            color:white;
+        }
+
+        .button-group{
+            margin-top:20px;
+            display:flex;
+            gap:12px;
+            flex-wrap:wrap;
+        }
+
+        .totals{
+            margin-top:20px;
+        }
+
+        .totals h3{
+            margin-bottom:0;
+        }
+
+        .empty{
+            text-align:center;
+            padding:30px;
+        }
+
+        .selected-total {
+            margin-top: 12px;
+            font-weight: 600;
+        }
+   </style>
+</head>
+<body>
+
+<div class="cart-box">
+    <h2>Your Cart</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <p style="color:green;">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if not cart %}
+        <div class="empty">
+            <p>Your cart is empty.</p>
+            <a class="shop-btn" href="{{ url_for('user_products') }}">Continue Shopping</a>
+        </div>
+    {% else %}
+        <form action="{{ url_for('cart_proceed_buy') }}" method="POST">
+            <table>
+                <tr>
+                    <th>Select</th>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Item Total</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for pid, item in cart.items() %}
+                <tr>
+                    <td>
+                        <input type="checkbox" name="selected_items" value="{{ pid }}" class="item-checkbox" data-total="{{ item.price * item.quantity }}">
+                    </td>
+                    <td>
+                        <img src="{{ url_for('static', filename='uploads/product_images/' + item.image) }}" alt="{{ item.name }}">
+                    </td>
+                    <td>{{ item.name }}</td>
+                    <td>₹{{ item.price }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>₹{{ item.price * item.quantity }}</td>
+                    <td>
+                        <button type="submit" class="qty-btn" formaction="{{ url_for('decrease_quantity', pid=pid) }}" formmethod="POST">-</button>
+                        <button type="submit" class="qty-btn" formaction="{{ url_for('increase_quantity', pid=pid) }}" formmethod="POST" style="margin:0 6px;">+</button>
+                        <button type="submit" class="remove-btn" formaction="{{ url_for('remove_from_cart', pid=pid) }}" formmethod="POST">Remove</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+
+            <h3>Grand Total: ₹{{ grand_total }}</h3>
+            <h3>Selected Total: ₹<span id="selected-total">0.00</span></h3>
+
+            <button type="submit" class="shop-btn">Proceed to Buy</button>
+            <a class="shop-btn" href="{{ url_for('user_products') }}">Continue Shopping</a>
+        </form>
+    {% endif %}
+</div>
+
+<script>
+    const itemCheckboxes = document.querySelectorAll('.item-checkbox');
+    const selectedTotalSpan = document.getElementById('selected-total');
+
+    function updateSelectedTotal() {
+        let total = 0;
+        itemCheckboxes.forEach((checkbox) => {
+            if (checkbox.checked) {
+                total += parseFloat(checkbox.dataset.total || 0);
+            }
+        });
+        selectedTotalSpan.textContent = total.toFixed(2);
+    }
+
+    itemCheckboxes.forEach((checkbox) => {
+        checkbox.addEventListener('change', updateSelectedTotal);
+    });
+</script>
+
+</body>
+</html>

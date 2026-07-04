@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f3f3;
+            padding: 20px;
+        }
+
+        .form-box {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 16px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #ffd814;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #f7ca00;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-box">
+    <h2>Edit My Profile</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <label>Name</label>
+        <input type="text" name="name" value="{{ user.name }}" required>
+
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ user.phone or '' }}">
+
+        <label>Address</label>
+        <textarea name="address">{{ user.address or '' }}</textarea>
+
+        <label>City</label>
+        <input type="text" name="city" value="{{ user.city or '' }}">
+
+        <label>State</label>
+        <input type="text" name="state" value="{{ user.state or '' }}">
+
+        <label>Pincode</label>
+        <input type="text" name="pincode" value="{{ user.pincode or '' }}">
+
+        <label>Profile Image</label>
+        <input type="file" name="profile_image">
+
+        <button type="submit">Save Changes</button>
+    </form>
+</div>
+
+</body>
+</html>

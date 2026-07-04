@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Address</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f1f5fb;
+            padding: 20px;
+        }
+
+        .address-box {
+            max-width: 760px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 28px 32px;
+            border-radius: 18px;
+            box-shadow: 0 18px 50px rgba(20, 44, 84, 0.08);
+        }
+
+        .address-title {
+            font-size: 32px;
+            margin-bottom: 26px;
+            color: #111827;
+            letter-spacing: -0.4px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: #374151;
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        .item-summary {
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 26px;
+            background: #fafbff;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+            color: #1f2937;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-row strong {
+            font-weight: 700;
+        }
+
+        .total {
+            font-weight: 700;
+            margin-top: 12px;
+            color: #111827;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #111827;
+            font-size: 14px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 14px;
+            font-size: 15px;
+            color: #111827;
+            background: #ffffff;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            background: #2563eb;
+            color: #fff;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        @media (max-width: 768px) {
+            .address-box {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="address-box">
+    <h1 class="address-title">Delivery Address</h1>
+
+    {% if checkout %}
+        <div class="item-summary">
+            <div class="section-title">Selected Items</div>
+            {% for item in checkout['items'] %}
+            <div class="summary-row">
+                <span>{{ item.name }} x {{ item.quantity }}</span>
+                <strong>₹{{ item.total }}</strong>
+            </div>
+            {% endfor %}
+            <div class="summary-row" style="font-size:16px; margin-top: 12px; border-top: 1px solid #e5e7eb; padding-top: 12px;">
+                <span>Total</span>
+                <strong>₹{{ checkout['total_amount'] }}</strong>
+            </div>
+        </div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('address') }}">
+        <div class="form-group">
+            <label for="full_name">Full Name</label>
+            <input id="full_name" type="text" name="full_name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="mobile">Mobile Number</label>
+            <input id="mobile" type="text" name="mobile" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="city">City</label>
+            <input id="city" type="text" name="city" required>
+        </div>
+
+        <div class="form-group">
+            <label for="state">State</label>
+            <input id="state" type="text" name="state" required>
+        </div>
+
+        <div class="form-group">
+            <label for="pincode">Pincode</label>
+            <input id="pincode" type="text" name="pincode" required>
+        </div>
+
+        <button type="submit" class="btn">Proceed to Payment</button>
+    </form>
+</div>
+
+</body>
+</html>

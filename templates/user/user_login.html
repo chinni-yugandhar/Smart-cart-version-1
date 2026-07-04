@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+
+<head>
+    <title>User Login</title>
+</head>
+
+
+<h2>User Login</h2>
+
+<!-- Flash messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <p style="color:rgb(0, 255, 102);">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+
+<form method="POST" action="/user-login">
+    
+    <label>Email:</label><br>
+    <input type="email" name="email" required><br><br>
+
+    <label>Password:</label><br>
+    <input type="password" name="password" required><br><br>
+
+    <button type="submit">Login</button>
+    </form>
+
+    <br>
+    <p> New user? <a href="/user-signup">Please sign up</a>"</p>
+    
+<p><a href="/user-forgot-password">Forgot Password?</a></p>
+
+
+
+</body>
+</html>

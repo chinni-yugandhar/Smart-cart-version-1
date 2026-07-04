@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f3f3;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .profile-card {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .profile-header img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #f0c14b;
+        }
+
+        .profile-details p {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #ffd814;
+            color: black;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #f7ca00;
+        }
+    </style>
+</head>
+<body>
+
+<div class="profile-card">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p style="color:green;">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <div class="profile-header">
+        {% if user.profile_image %}
+            <img src="{{ url_for('static', filename='uploads/profile_images/' + user.profile_image) }}" alt="Profile Image">
+        {% else %}
+            <img src="{{ url_for('static', filename='default-user.png') }}" alt="">
+        {% endif %}
+
+        <div>
+            <h2>{{ user.name }}</h2>
+            <p>{{ user.email }}</p>
+        </div>
+    </div>
+
+    <div class="profile-details">
+        <p><strong>Phone:</strong> {{ user.phone or 'Not added' }}</p>
+        <p><strong>Address:</strong> {{ user.address or 'Not added' }}</p>
+        <p><strong>City:</strong> {{ user.city or 'Not added' }}</p>
+        <p><strong>State:</strong> {{ user.state or 'Not added' }}</p>
+        <p><strong>Pincode:</strong> {{ user.pincode or 'Not added' }}</p>
+    </div>
+
+    <br>
+    <a href="{{ url_for('edit_user_profile') }}" class="btn">Edit Profile</a>
+    <a href="{{ url_for('user_dashboard') }}" class="btn">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

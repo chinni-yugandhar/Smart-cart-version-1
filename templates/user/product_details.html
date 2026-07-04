@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f7fb;
+            padding:30px 20px;
+        }
+
+        .details-container{
+            max-width:1000px;
+            margin:auto;
+            background:#fff;
+            border-radius:18px;
+            box-shadow:0 8px 24px rgba(0,0,0,0.08);
+            overflow:hidden;
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:20px;
+        }
+
+        .details-image{
+            background:#f8fafc;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:30px;
+        }
+
+        .details-image img{
+            max-width:100%;
+            max-height:400px;
+            object-fit:contain;
+        }
+
+        .details-content{
+            padding:35px 30px;
+        }
+
+        .category{
+            display:inline-block;
+            background:#e0f2fe;
+            color:#0369a1;
+            padding:6px 12px;
+            border-radius:20px;
+            font-size:13px;
+            margin-bottom:15px;
+        }
+
+        .details-content h1{
+            font-size:32px;
+            color:#0f172a;
+            margin-bottom:15px;
+        }
+
+        .details-content p{
+            font-size:16px;
+            color:#475569;
+            line-height:1.7;
+            margin-bottom:20px;
+        }
+
+        .price{
+            font-size:30px;
+            color:#16a34a;
+            font-weight:bold;
+            margin-bottom:25px;
+        }
+
+        .action-buttons{
+            display:flex;
+            gap:15px;
+            flex-wrap:wrap;
+        }
+
+        .btn{
+            padding:14px 24px;
+            border:none;
+            border-radius:10px;
+            text-decoration:none;
+            font-size:15px;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        .back-btn{
+            background:#e2e8f0;
+            color:#0f172a;
+        }
+
+        .buy-btn{
+            background:#2563eb;
+            color:#fff;
+        }
+
+        @media(max-width:768px){
+            .details-container{
+                grid-template-columns:1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="details-container">
+        <div class="details-image">
+            <img src="{{ url_for('static', filename='uploads/product_images/' + product.image) }}" alt="{{ product.name }}">
+        </div>
+
+        <div class="details-content">
+            <span class="category">{{ product.category }}</span>
+            <h1>{{ product.name }}</h1>
+            <p>{{ product.description }}</p>
+            <div class="price">₹{{ product.price }}</div>
+
+            <div class="action-buttons">
+                <a href="{{ url_for('user_products') }}" class="btn back-btn">Back</a>
+                <a href="{{ url_for('buy_now', product_id=product.product_id) }}" class="btn buy-btn">Buy Now</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
